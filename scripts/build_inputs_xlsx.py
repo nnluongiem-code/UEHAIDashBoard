@@ -74,12 +74,86 @@ TERM_INFO = {
     "mean_data_quality": ("Chất lượng dữ liệu", "Số (0-1)", "Trung bình điểm chất lượng dữ liệu", "Tính nội bộ (Q1)"),
 }
 
+
+# English translations: name -> (group_en, type_en, description_en, source_en)
+COURSE_EN = {
+    "program_id": ("Identifier", "Categorical", "Student's study programme (ECO, FIN, ACC, ...)", "SIS"),
+    "course_id": ("Identifier", "Categorical", "Course code", "SIS"),
+    "delivery_mode": ("Course", "Categorical", "Delivery mode: in-person, blended, online", "SIS"),
+    "snapshot_week": ("Time", "Number", "Teaching week of the snapshot (4, 6, 8, 9, 10, 11, 12, 13, 14)", "System"),
+    "course_credits": ("Course", "Number", "Credits of the course", "SIS"),
+    "prior_term_gpa": ("History", "Number", "GPA of the previous term", "SIS (previous results)"),
+    "prior_cum_gpa": ("History", "Number", "Cumulative GPA before the current term", "SIS"),
+    "prior_earned_ratio": ("History", "Number (0-1)", "Earned credits / attempted credits so far", "SIS"),
+    "prior_failed_courses": ("History", "Integer", "Number of previously failed courses", "SIS"),
+    "prior_repeat_courses": ("History", "Integer", "Number of previously repeated courses", "SIS"),
+    "prior_warning_flag": ("History", "Binary (0/1)", "Has had an academic warning before (1 = yes)", "SIS"),
+    "terms_completed": ("History", "Integer", "Number of completed terms", "SIS"),
+    "term_registered_credits": ("Current term", "Number", "Total credits registered this term", "SIS (registration)"),
+    "approved_plan_credits": ("Current term", "Number", "Approved plan credits (after approved withdrawals)", "SIS + Academic Affairs"),
+    "reduced_load_flag": ("Current term", "Binary (0/1)", "Approved reduced-load flag (1 = yes)", "Academic Affairs"),
+    "current_weighted_score": ("Current score", "Number (0-10)", "Weighted current score of the course at the snapshot", "Assessment gradebook"),
+    "graded_coverage": ("Current score", "Number (0-1)", "Share of assessment weight already graded vs expected", "Assessment gradebook"),
+    "missing_or_late_count": ("Current score", "Integer", "Number of late or missing submissions", "LMS / submissions"),
+    "mandatory_missing_count": ("Current score", "Integer", "Number of mandatory assessments still missing", "Assessment gradebook"),
+    "recent_score_trend": ("Current score", "Number", "Recent score trend (positive = improving)", "Computed from components"),
+    "attendance_rate": ("Attendance", "Number (0-1)", "Attendance rate (sessions attended / sessions with data)", "Attendance system"),
+    "attendance_coverage": ("Attendance", "Number (0-1)", "Share of held sessions that have attendance data", "Attendance system"),
+    "consecutive_absence_count": ("Attendance", "Integer", "Current streak of consecutive absences", "Attendance system"),
+    "lms_required_completion": ("LMS", "Number (0-1)", "Completion of required LMS activities (only courses designed around LMS)", "LMS"),
+    "lms_data_coverage": ("LMS", "Number (0-1)", "Coverage of LMS data", "LMS"),
+    "data_quality_score": ("Data quality", "Number (0-1)", "Data quality score from gate Q1", "Internal (Q1)"),
+}
+
+TERM_EN = {
+    "program_id": ("Identifier", "Categorical", "Study programme", "SIS"),
+    "snapshot_week": ("Time", "Number", "Teaching week of the snapshot", "System"),
+    "n_courses": ("Current term", "Integer", "Number of courses in progress", "SIS"),
+    "approved_plan_credits": ("Current term", "Number", "Approved plan credits", "SIS + Academic Affairs"),
+    "term_registered_credits": ("Current term", "Number", "Total registered credits", "SIS"),
+    "reduced_load_flag": ("Current term", "Binary (0/1)", "Approved reduced-load flag", "Academic Affairs"),
+    "prior_term_gpa": ("History", "Number", "GPA of the previous term", "SIS"),
+    "prior_cum_gpa": ("History", "Number", "Cumulative GPA before the term", "SIS"),
+    "prior_earned_ratio": ("History", "Number (0-1)", "Earned ratio so far", "SIS"),
+    "prior_failed_courses": ("History", "Integer", "Previously failed courses", "SIS"),
+    "prior_warning_flag": ("History", "Binary (0/1)", "Has had an academic warning", "SIS"),
+    "terms_completed": ("History", "Integer", "Completed terms", "SIS"),
+    "expected_earned_credits": ("Summary of M1-M3", "Number", "Expected earned credits = sum of (credits x P(pass))", "M1 x M2 (aggregated)"),
+    "progress_gap_credits": ("Summary of M1-M3", "Number", "Progress gap = plan - expected earned credits", "M1 x M2 (aggregated)"),
+    "progress_gap_share": ("Summary of M1-M3", "Number (ratio)", "Progress gap / planned credits", "M1 x M2 (aggregated)"),
+    "mean_p_pass": ("Summary of M1-M3", "Number (0-1)", "Mean P(pass) across courses", "M1 x M2 (aggregated)"),
+    "min_p_pass": ("Summary of M1-M3", "Number (0-1)", "Lowest P(pass) among courses", "M1 x M2 (aggregated)"),
+    "n_courses_p_pass_below_05": ("Summary of M1-M3", "Integer", "Number of courses with P(pass) < 0.5", "M1 x M2 (aggregated)"),
+    "mean_p_completion": ("Summary of M1-M3", "Number (0-1)", "Mean P(completion) across courses", "M1 (aggregated)"),
+    "mean_pred_score": ("Summary of M1-M3", "Number (0-10)", "Mean predicted median score Q50", "M3 (aggregated)"),
+    "mean_score_interval": ("Summary of M1-M3", "Number", "Mean width of the score interval Q90 - Q10", "M3 (aggregated)"),
+    "mean_current_score": ("Current term", "Number (0-10)", "Mean current score across courses", "Gradebook"),
+    "mean_attendance_rate": ("Attendance", "Number (0-1)", "Mean attendance rate", "Attendance system"),
+    "sum_mandatory_missing": ("Current term", "Integer", "Total mandatory assessments missing", "Gradebook"),
+    "sum_missing_or_late": ("Current term", "Integer", "Total late or missing submissions", "LMS / submissions"),
+    "mean_recent_trend": ("Current term", "Number", "Mean score trend", "Computed from components"),
+    "mean_lms_completion": ("LMS", "Number (0-1)", "Mean completion of required LMS activities", "LMS"),
+    "max_consecutive_absence": ("Attendance", "Integer", "Longest absence streak among courses", "Attendance system"),
+    "mean_data_quality": ("Data quality", "Number (0-1)", "Mean data quality score", "Internal (Q1)"),
+}
+
+LABELS_EN = {
+    "M1": ("Learning course has a valid final outcome (1 = completed, 0 = dropped without approval)", "Approved withdrawals excluded"),
+    "M2": ("Course passed (score >= 4.0 on the 10-point scale)", "Completed courses only"),
+    "M3": ("Official final score (10-point scale)", "Completed courses only"),
+    "M4": ("Approved plan credits earned in the term (1 = achieved)", "After removing approved withdrawals"),
+}
+
 LABELS = [
     ("M1", "course_completed_flag", "Học phần có kết quả cuối cùng hợp lệ (1 = hoàn thành, 0 = bỏ dở không được duyệt)", "Không gồm học phần rút được duyệt"),
     ("M2", "course_pass_flag", "Học phần đạt (điểm ≥ 4,0 trên thang 10)", "Chỉ học phần đã hoàn thành"),
     ("M3", "course_final_score", "Điểm cuối kỳ chính thức (thang 10)", "Chỉ học phần đã hoàn thành"),
     ("M4", "approved_plan_completed_flag", "Đạt tín chỉ kế hoạch đã duyệt trong học kỳ (1 = đạt)", "Sau khi trừ học phần rút được duyệt"),
 ]
+
+BI_HEAD = ["STT / No.", "Tên biến (code) / Variable", "Nhóm (VI) / Group (VI)", "Group (EN)",
+           "Kiểu (VI) / Type (VI)", "Type (EN)", "Mô tả (VI)", "Description (EN)",
+           "Nguồn dữ liệu (VI)", "Data source (EN)", "Model dùng / Used by"]
 
 HEAD_FILL = PatternFill("solid", fgColor="0B4F5C")
 HEAD_FONT = Font(bold=True, color="FFFFFF")
@@ -112,52 +186,59 @@ def main():
     rows = []
     for i, f in enumerate(COURSE_FEATURES, start=1):
         g, t, d, src = COURSE_INFO[f]
-        kind = "Phân loại" if f in CAT_FEATURES else t
-        rows.append((i, f, g, kind, d, src, "M1, M2, M3"))
-    write_table(ws, ["STT", "Tên biến (code)", "Nhóm", "Kiểu", "Mô tả", "Nguồn dữ liệu", "Model dùng"],
-                rows, [6, 30, 20, 16, 70, 28, 16])
+        ge, te, de, se = COURSE_EN[f]
+        kind, kind_en = ("Phân loại", "Categorical") if f in CAT_FEATURES else (t, te)
+        rows.append((i, f, g, ge, kind, kind_en, d, de, src, se, "M1, M2, M3"))
+    write_table(ws, BI_HEAD, rows, [6, 28, 18, 18, 14, 14, 58, 58, 24, 24, 14])
 
     # ---- sheet 2: term features (M4)
     ws = wb.create_sheet("HK - M4")
     rows = []
     for i, f in enumerate(TERM_FEATURES, start=1):
         g, t, d, src = TERM_INFO[f]
-        kind = "Phân loại" if f in TERM_CAT_FEATURES else t
-        rows.append((i, f, g, kind, d, src, "M4"))
-    write_table(ws, ["STT", "Tên biến (code)", "Nhóm", "Kiểu", "Mô tả", "Nguồn dữ liệu", "Model dùng"],
-                rows, [6, 30, 22, 16, 70, 28, 14])
+        ge, te, de, se = TERM_EN[f]
+        kind, kind_en = ("Phân loại", "Categorical") if f in TERM_CAT_FEATURES else (t, te)
+        rows.append((i, f, g, ge, kind, kind_en, d, de, src, se, "M4"))
+    write_table(ws, BI_HEAD, rows, [6, 28, 22, 22, 14, 14, 58, 58, 24, 24, 12])
 
     # ---- sheet 3: labels
     ws = wb.create_sheet("Nhãn huấn luyện")
-    write_table(ws, ["Model", "Tên nhãn (code)", "Ý nghĩa", "Ai được đưa vào huấn luyện"],
-                LABELS, [10, 30, 70, 40])
+    rows = [(m, n, d, de, who, who_en) for m, n, d, who in LABELS
+            for de, who_en in [LABELS_EN[m]]]
+    write_table(ws, ["Model", "Tên nhãn (code)", "Ý nghĩa (VI)", "Meaning (EN)",
+                     "Ai được đưa vào huấn luyện (VI)", "Who is included (EN)"],
+                rows, [10, 30, 55, 55, 40, 40])
 
     # ---- sheet 0: overview (inserted first)
     ov = wb.create_sheet("Tổng quan", 0)
-    ov.append(["Model", "Đơn vị dữ liệu", "Số biến đầu vào", "Đầu ra", "Sheet chi tiết"])
+    ov.append(["Model", "Đơn vị dữ liệu (VI)", "Data unit (EN)", "Số biến / No. of inputs", "Đầu ra (VI)", "Output (EN)", "Sheet chi tiết / Detail sheet"])
     for c in ov[1]:
         c.fill, c.font, c.alignment, c.border = HEAD_FILL, HEAD_FONT, WRAP, BORDER
     overview = [
-        ("M1 Hoàn thành học phần", "SV × học phần × mốc", len(COURSE_FEATURES), "Xác suất hoàn thành", "HP - M1 M2 M3"),
-        ("M2 Đạt học phần", "SV × học phần đã HT × mốc", len(COURSE_FEATURES), "Xác suất đạt có điều kiện", "HP - M1 M2 M3"),
-        ("M3 Điểm cuối kỳ", "SV × học phần đã HT × mốc", len(COURSE_FEATURES), "Q10, Q50, Q90 (thang 10)", "HP - M1 M2 M3"),
-        ("M4 Hoàn thành kế hoạch", "SV × học kỳ × mốc", len(TERM_FEATURES), "Xác suất đạt tín chỉ kế hoạch", "HK - M4"),
+        ("M1 Hoàn thành học phần / Course completion", "SV × học phần × mốc", "Student × course × milestone", len(COURSE_FEATURES), "Xác suất hoàn thành", "Probability of completion", "HP - M1 M2 M3"),
+        ("M2 Đạt học phần / Course pass", "SV × học phần đã HT × mốc", "Student × completed course × milestone", len(COURSE_FEATURES), "Xác suất đạt có điều kiện", "Conditional probability of pass", "HP - M1 M2 M3"),
+        ("M3 Điểm cuối kỳ / Final score", "SV × học phần đã HT × mốc", "Student × completed course × milestone", len(COURSE_FEATURES), "Q10, Q50, Q90 (thang 10)", "Q10, Q50, Q90 (10-point scale)", "HP - M1 M2 M3"),
+        ("M4 Hoàn thành kế hoạch / Plan completion", "SV × học kỳ × mốc", "Student × term × milestone", len(TERM_FEATURES), "Xác suất đạt tín chỉ kế hoạch", "Probability of achieving planned credits", "HK - M4"),
     ]
     for r in overview:
         ov.append(list(r))
     for row in ov.iter_rows(min_row=2):
         for c in row:
             c.alignment, c.border = WRAP, BORDER
-    for col, w in zip("ABCDE", [28, 30, 18, 32, 20]):
+    for col, w in zip("ABCDEFG", [34, 26, 32, 14, 30, 32, 18]):
         ov.column_dimensions[col].width = w
     ov.append([])
-    ov.append(["Ghi chú"])
+    ov.append(["Ghi chú / Notes"])
     ov.cell(row=ov.max_row, column=1).font = Font(bold=True)
     notes = [
         "Dữ liệu hiện tại là dữ liệu mô phỏng; tên biến và kiểu khớp với mã nguồn (ueh_trajectory/features.py).",
+        "Current data is synthetic; variable names and types match the source code (ueh_trajectory/features.py).",
         "M1, M2, M3 dùng chung một bộ biến đầu vào; M2 và M3 chỉ học trên các học phần đã hoàn thành.",
+        "M1, M2 and M3 share one input set; M2 and M3 train only on completed courses.",
         "Mã sinh viên (student_id_hash) và mã lớp (section_id) không là biến đầu vào.",
+        "Student ID (student_id_hash) and section ID (section_id) are never model inputs.",
         "M4 dùng tổng hợp từ dự báo của M1–M3 (out-of-fold khi huấn luyện), không tự học lại từng học phần.",
+        "M4 uses aggregated M1–M3 predictions (out-of-fold during training) and does not relearn each course.",
     ]
     for n in notes:
         ov.append([n])
